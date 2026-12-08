@@ -64,6 +64,8 @@ function prepareSignal(){
      signalGain=audioContext.createGain();
      signalGain.gain.value=signalLevel;
      audioContext.createMediaElementSource(signalAudio).connect(signalGain).connect(audioContext.destination);
+     // The gain node now owns the fade. A muted media element feeds it silence.
+     signalAudio.volume=1;
    }
  }
  if(audioContext?.state==='suspended')audioContext.resume().catch(()=>{});
@@ -111,7 +113,18 @@ async function transitionScene(signal){
  veil.classList.add('busy');
  cancelAnimationFrame(fadeFrame);
  const oldSong=songLevel,oldSignal=signalLevel;
- if(signal&&!muted)prepareSignal();
+ // Start the incoming track silently during the click so mobile playback is authorized.
+ if(!muted&&!document.hidden){
+   activated=true;
+   if(signal){
+     prepareSignal();
+     signalAudio.currentTime=0;
+     signalAudio.play().catch(()=>{});
+   }else if(ready){
+     player.setVolume(0);
+     player.playVideo();
+   }
+ }
  function animate(duration,draw){
    return new Promise(resolve=>{
      const start=performance.now();
@@ -129,7 +142,7 @@ async function transitionScene(signal){
      veil.style.opacity=String(mix);
    });
    setLevels(0,0);
-   signalAudio.pause();if(ready)player.pauseVideo();
+   if(signal){if(ready)player.pauseVideo()}else signalAudio.pause();
    veil.style.opacity='1';
    // Keep the screen fully black and both tracks paused before changing scenes.
    await new Promise(resolve=>setTimeout(resolve,850));
@@ -148,8 +161,8 @@ function switchScore(signal){
 window.onYouTubeIframeAPIReady=()=>{
  player=new YT.Player('ytScore',{width:200,height:200,videoId:'twIOq4h9qGI',
  playerVars:{playsinline:1,loop:1,playlist:'twIOq4h9qGI',origin:location.origin},
- events:{onReady(){ready=true;applyScore()},onStateChange(e){if(e.data===1&&((signalMode&&songLevel===0)||muted||document.hidden))player.pauseVideo()},
- onAutoplayBlocked(){if(!signalMode){activated=false;musicOn=false;musicLabel()}}}});
+ events:{onReady(){ready=true;applyScore()},onStateChange(e){if(e.data===1&&((signalMode&&!switching&&songLevel===0)||muted||document.hidden))player.pauseVideo()},
+ onAutoplayBlocked(){if(!signalMode&&!switching){activated=false;musicOn=false;musicLabel()}}}});
 };
 const api=document.createElement('script');api.src='https://www.youtube.com/iframe_api';document.head.append(api);
 musicButton.onclick=()=>{muted=musicOn;activated=true;try{localStorage.setItem('z37-mute',muted?'1':'0')}catch{}applyScore()};
