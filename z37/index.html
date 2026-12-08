@@ -124,15 +124,18 @@ async function transitionScene(signal){
    });
  }
  try{
-   await animate(950,mix=>{
+   await animate(1500,mix=>{
      if(musicOn)setLevels(oldSong*(1-mix),oldSignal*(1-mix));
      veil.style.opacity=String(mix);
    });
    setLevels(0,0);
    signalAudio.pause();if(ready)player.pauseVideo();
+   veil.style.opacity='1';
+   // Keep the screen fully black and both tracks paused before changing scenes.
+   await new Promise(resolve=>setTimeout(resolve,850));
    if(signal)enterBonus();else leaveBonus();
    fadingOut=false;switchScore(signal);
-   await animate(1100,mix=>{veil.style.opacity=String(1-mix)});
+   await animate(1400,mix=>{veil.style.opacity=String(1-mix)});
  }finally{
    switching=false;fadingOut=false;veil.classList.remove('busy');veil.style.opacity='0';
  }
