@@ -55,7 +55,7 @@ function placeMusicButton(){
 }
 placeMusicButton();
 new MutationObserver(placeMusicButton).observe(home,{attributes:true,attributeFilter:['hidden']});
-let signalMode=false, musicOn=false, activated=false, muted=false, player, ready=false;
+let signalMode=false, musicOn=false, activated=true, muted=false, player, ready=false;
 
 const signalAudio=new Audio(window.z37SignalSource);
 signalAudio.loop=true;
@@ -186,7 +186,7 @@ window.onYouTubeIframeAPIReady=()=>{
 };
 const api=document.createElement('script');api.src='https://www.youtube.com/iframe_api';document.head.append(api);
 musicButton.onclick=()=>{muted=musicOn;activated=true;applyScore()};
-document.addEventListener('click',e=>{if(!activated&&e.target!==musicButton){activated=true;applyScore()}});
+document.addEventListener('click',e=>{if(e.target!==musicButton&&!muted&&!signalMode&&!switching&&(!activated||(ready&&player.getPlayerState()!==1))){activated=true;applyScore()}});
 document.addEventListener('visibilitychange',applyScore);
 function setLanguage(){musicLabel();L=packs[lang.selectedIndex];document.documentElement.lang=L[0];document.title='Z-37 '+L[1];series.textContent=L[2];nameplate.textContent=L[1];sub.textContent=L[3];updateEggHint();const words=tagCopy[lang.selectedIndex];tagButton.ariaLabel=tagButton.title=words[0];bonusImage.alt=L[1];shut.ariaLabel=L[6];lang.setAttribute('aria-label',L[11]);track.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-label',L[5]+' '+(i%pictures.length+1)));back.title=back.ariaLabel=L[6];rec.title=rec.ariaLabel=L[7];save.textContent=L[9];art.ariaLabel=L[4];}
 for(let group=0;group<2;group++){const row=document.createElement('div');row.className='group';pictures.forEach(([front],i)=>{const b=document.createElement('button');b.className='card';const pic=new Image();pic.src=front.src;pic.alt='';b.append(pic);b.onclick=()=>enter(i,b);row.append(b)});track.append(row)}
