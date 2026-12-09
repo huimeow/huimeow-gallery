@@ -171,7 +171,9 @@ function switchScore(signal){
  if(signal&&signalAudio.paused)signalAudio.currentTime=0;
  applyScore();
 }
-let songRequest=0;
+let songRequest=0, songPlaying=false;
+songAudio.addEventListener("playing",()=>{songPlaying=true});
+for(const event of ["pause","ended","error"])songAudio.addEventListener(event,()=>{songPlaying=false});
 function startSongPlayback(){
  const request=++songRequest;
  songAudio.play().catch(()=>{
@@ -181,17 +183,21 @@ function startSongPlayback(){
 }
 function unlockOnGesture(e){
  if(muted||switching||signalMode||document.hidden||musicButton.contains(e.target))return;
- prepareSignal();
- if(songAudio.paused||!musicOn){activated=true;applyScore()}
+ if(audioContext&&audioContext.state!=='running')audioContext.resume().catch(()=>{});
+ if(songPlaying&&!songAudio.paused)return;
+ activated=true;
+ songAudio.muted=false;
+ setLevels(1,0);
+ applyScore();
 }
-for(const type of ['touchend','pointerup','click','keydown']){
- document.addEventListener(type,unlockOnGesture,{capture:true,passive:true});
+for(const type of ['pointerdown','touchstart','touchend','pointerup','click','keydown']){
+ window.addEventListener(type,unlockOnGesture,{capture:true,passive:true});
 }
 musicButton.onclick=()=>{
  const track=signalMode?signalAudio:songAudio;
- muted=!muted&&!track.paused&&musicOn;
+ muted=!muted&&!track.paused&&(signalMode?musicOn:songPlaying);
  activated=true;
- if(!muted)prepareSignal();
+ if(!muted&&(signalMode||audioContext))prepareSignal();
  applyScore();
 };
 document.addEventListener('visibilitychange',applyScore);
