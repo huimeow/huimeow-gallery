@@ -45,20 +45,22 @@ function pulse(){bonusPage.classList.remove('glitch');void bonusPage.offsetWidth
 function interference(){pulse();noiseTimer=setTimeout(interference,3200+Math.random()*3200)}
 const epilogue=document.getElementById('epilogue'), endText=epilogue.querySelector('p');
 const endingLines=[
- ['雖然這裡來到這裡，最終都可能變成一塊鐵牌','但在那之前','有我。'],
- ['虽然这里来到这里，最终都可能变成一块铁牌','但在那之前','有我。'],
- ['Those who come here may all end up as nothing more than a metal tag.','But until then,','I’m here.'],
- ['ここに来た者は、最後には一枚の認識票になるかもしれない。','でも、その前に','俺がいる。'],
- ['이곳에 온 사람은 결국 쇠붙이 군번줄 하나로 남을지도 몰라.','하지만 그전까지는','내가 있어.'],
- ['Quienes vienen aquí quizá acaben siendo tan solo una placa de metal.','Pero hasta entonces,','aquí estoy.']
+ ['雖然這裡來到這裡','最終都可能變成一塊鐵牌','但在那之前','有我。'],
+ ['虽然这里来到这里','最终都可能变成一块铁牌','但在那之前','有我。'],
+ ['Those who come here','may all end up as nothing more than a metal tag.','But until then,','I’m here.'],
+ ['ここに来た者は','最後には一枚の認識票になるかもしれない。','でも、その前に','俺がいる。'],
+ ['이곳에 온 사람은','결국 쇠붙이 군번줄 하나로 남을지도 몰라.','하지만 그전까지는','내가 있어.'],
+ ['Quienes vienen aquí','quizá acaben siendo tan solo una placa de metal.','Pero hasta entonces,','aquí estoy.']
 ];
+const endingPauseAfter=['最終','最终','may all end up','最後には','결국','quizá acaben'];
+function characterDelay(char){return /[,，、]/.test(char)?850:155}
 function startEnding(){
  bonusPage.classList.add('ending');
  const lines=endingLines[lang.selectedIndex];
- const holds=[1650,850,5000];
+ const holds=[850,1650,850,5000];
  function show(i){
    const chars=Array.from(lines[i]);
-   const interval=Math.min(68,1550/Math.max(1,chars.length-1));
+
    let count=0;
    const started=performance.now();
    endText.textContent='';
@@ -66,7 +68,8 @@ function startEnding(){
    function type(){
      endText.textContent+=chars[count++];
      if(count<chars.length){
-       typingTimer=setTimeout(type,interval);
+       const pause=i===1&&endText.textContent===endingPauseAfter[lang.selectedIndex];
+       typingTimer=setTimeout(type,pause?850:characterDelay(chars[count-1]));
        return;
      }
      const entryRemaining=Math.max(0,420-(performance.now()-started));
@@ -75,14 +78,14 @@ function startEnding(){
        typingTimer=setTimeout(()=>{
          if(i===lines.length-1)transitionScene(false);
          else show(i+1);
-       },i===1?650:420);
+       },i===2?650:420);
      },entryRemaining+holds[i]);
    }
    type();
  }
  typingTimer=setTimeout(()=>show(0),850);
 }
-function enterBonus(){home.classList.remove("intro");home.hidden=true;bonusPage.hidden=false;shut.focus();const chars=Array.from(warnings[lang.selectedIndex]);const tail=Array.from(['求你','求你','Please','頼む','제발','Por favor'][lang.selectedIndex]);let at=0,j=0;firstLine.textContent='';plea.textContent='';plea.classList.remove('tremble');function plead(){plea.textContent+=tail[j++];plea.classList.remove('tremble');void plea.offsetWidth;plea.classList.add('tremble');if(j<tail.length)typingTimer=setTimeout(plead,280);else typingTimer=setTimeout(startEnding,5000)}function type(){const c=chars[at++];firstLine.textContent+=c;if(at===1||/[,，、]/.test(chars[at-2]||''))pulse();if(at<chars.length)typingTimer=setTimeout(type,/[,，、]/.test(c)?850:155);else typingTimer=setTimeout(plead,1050)}typingTimer=setTimeout(type,700);noiseTimer=setTimeout(interference,4200)};
+function enterBonus(){home.classList.remove("intro");home.hidden=true;bonusPage.hidden=false;shut.focus();const chars=Array.from(warnings[lang.selectedIndex]);const tail=Array.from(['求你','求你','Please','頼む','제발','Por favor'][lang.selectedIndex]);let at=0,j=0;firstLine.textContent='';plea.textContent='';plea.classList.remove('tremble');function plead(){plea.textContent+=tail[j++];plea.classList.remove('tremble');void plea.offsetWidth;plea.classList.add('tremble');if(j<tail.length)typingTimer=setTimeout(plead,280);else typingTimer=setTimeout(startEnding,5000)}function type(){const c=chars[at++];firstLine.textContent+=c;if(at===1||/[,，、]/.test(chars[at-2]||''))pulse();if(at<chars.length)typingTimer=setTimeout(type,characterDelay(c));else typingTimer=setTimeout(plead,1050)}typingTimer=setTimeout(type,700);noiseTimer=setTimeout(interference,4200)};
 function leaveBonus(){bonusPage.classList.remove("ending");endText.classList.remove("visible");endText.textContent="";clearTimeout(typingTimer);clearTimeout(noiseTimer);clearTimeout(endNoise);bonusPage.classList.remove('glitch');bonusPage.hidden=true;replayCover();tagButton.focus()};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!bonusPage.hidden)shut.click()});
 function replayCover(){home.hidden=false;home.classList.remove("intro");void home.offsetWidth;home.classList.add("intro")}
 
