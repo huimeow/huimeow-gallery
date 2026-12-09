@@ -55,17 +55,30 @@ const endingLines=[
 function startEnding(){
  bonusPage.classList.add('ending');
  const lines=endingLines[lang.selectedIndex];
- const holds=[2650,1100,5000];
+ const holds=[1650,850,5000];
  function show(i){
-   endText.textContent=lines[i];
+   const chars=Array.from(lines[i]);
+   const interval=Math.min(68,1550/Math.max(1,chars.length-1));
+   let count=0;
+   const started=performance.now();
+   endText.textContent='';
    endText.classList.add('visible');
-   typingTimer=setTimeout(()=>{
-     endText.classList.remove('visible');
+   function type(){
+     endText.textContent+=chars[count++];
+     if(count<chars.length){
+       typingTimer=setTimeout(type,interval);
+       return;
+     }
+     const entryRemaining=Math.max(0,420-(performance.now()-started));
      typingTimer=setTimeout(()=>{
-       if(i===lines.length-1)transitionScene(false);
-       else show(i+1);
-     },i===1?650:420);
-   },420+holds[i]);
+       endText.classList.remove('visible');
+       typingTimer=setTimeout(()=>{
+         if(i===lines.length-1)transitionScene(false);
+         else show(i+1);
+       },i===1?650:420);
+     },entryRemaining+holds[i]);
+   }
+   type();
  }
  typingTimer=setTimeout(()=>show(0),850);
 }
