@@ -27,8 +27,8 @@
    ['城南軍區','S',[
      {portrait:'art/zhongxun.webp',animalPhoto:'art/ferret.webp',name:'韓仲薰',code:'Z-37',gender:'男性',age:29,type:'嚮導',spirit:'雪貂(菲菲)',notes:'城南第三小隊的隨隊軍醫',platforms:[{label:'鴨答鴨答-韓仲薰',url:'https://caveduck.io/zh-hant/share/characters/bafff4bb-e91a-4891-aa3e-6551c075db5b?rc=pVxn18Yns0&_share_hash='}]},
      {"portrait":"art/luye.webp","animalPhoto":"art/lion.webp","name":"陸曄","code":"S-26","gender":"男性","age":34,"type":"哨兵","spirit":"雄獅(太陽)","notes":"城南第三小隊隊長","platforms":[{"label":"鴨答鴨答-韓仲薰","url":"https://caveduck.io/zh-hant/share/characters/bafff4bb-e91a-4891-aa3e-6551c075db5b?rc=pVxn18Yns0&_share_hash="}]},
-     {"portrait":"art/yuan.webp","animalPhoto":"art/eagle.webp","name":"張渝桉","code":"S-82","gender":"男性","age":25,"type":"哨兵","spirit":"老鷹(塔希)","notes":"城南第三小隊哨兵","platforms":[{"label":"鴨答鴨答-韓仲薰","url":"https://caveduck.io/zh-hant/share/characters/bafff4bb-e91a-4891-aa3e-6551c075db5b?rc=pVxn18Yns0&_share_hash="}]},
-     {"portrait":"art/qiuming.webp","animalPhoto":"art/cobra.webp","name":"邱暝","code":"S-64","gender":"男性","age":26,"type":"哨兵","spirit":"眼鏡蛇(少爺)","notes":"城南第三小隊哨兵","platforms":[{"label":"鴨答鴨答-韓仲薰","url":"https://caveduck.io/zh-hant/share/characters/bafff4bb-e91a-4891-aa3e-6551c075db5b?rc=pVxn18Yns0&_share_hash="}]}
+     {"portrait":"art/yuan.webp","animalPhoto":"art/eagle.webp","name":"張渝桉","code":"S-82","gender":"男性","age":25,"type":"哨兵","spirit":"老鷹(塔希)","notes":"城南第三小隊偵查兵","platforms":[{"label":"鴨答鴨答-韓仲薰","url":"https://caveduck.io/zh-hant/share/characters/bafff4bb-e91a-4891-aa3e-6551c075db5b?rc=pVxn18Yns0&_share_hash="}]},
+     {"portrait":"art/qiuming.webp","animalPhoto":"art/cobra.webp","name":"邱瞑","code":"S-64","gender":"男性","age":26,"type":"哨兵","spirit":"眼鏡蛇(少爺)","notes":"城南第三小隊參謀","platforms":[{"label":"鴨答鴨答-韓仲薰","url":"https://caveduck.io/zh-hant/share/characters/bafff4bb-e91a-4891-aa3e-6551c075db5b?rc=pVxn18Yns0&_share_hash="}]}
    ]],
    ['？案？？部','N',[{},{},{},{},{},{}]]
  ];
@@ -70,7 +70,7 @@
          photo.innerHTML='<span class="pending"><b>✧</b>'+(back?p.spirit:'本人照片')+'</span>';
        }
        const name=face.querySelector('.pass-name');
-       name.querySelector('b').textContent=(back?p.spirit:p.name)||'—';
+       if(!back&&p.code==='Z-37')name.querySelector('b').dataset.han='1';name.querySelector('b').textContent=(back?p.spirit:p.name)||'—';
        if(back)name.querySelector('span').textContent='精神體  /  SPIRIT ANIMAL';
        else{
          const code=name.querySelector('span');

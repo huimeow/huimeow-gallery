@@ -1,5 +1,7 @@
 (()=>{
 const data={
+"城南第三小隊偵查兵":["城南第三小队侦察兵","南部第3小隊偵察兵","남부 제3소대 정찰병","South · Third Squad Scout","Sur · Explorador del Tercer Escuadrón"],
+"城南第三小隊參謀":["城南第三小队参谋","南部第3小隊参謀","남부 제3소대 참모","South · Third Squad Strategist","Sur · Estratega del Tercer Escuadrón"],
  "其他平台":["其他平台","その他のプラットフォーム","기타 플랫폼","Other platforms","Otras plataformas"],
  "管理局": [
   "管理局",
@@ -276,8 +278,8 @@ const data={
  ],
  "韓仲薰": [
   "韩仲薰",
-  "韓仲薫",
-  "한중쉰",
+  "韓仲薫（ハン・ジョンシュン）",
+  "한중훈",
   "Han Zhongxun",
   "Han Zhongxun"
  ],
@@ -295,9 +297,9 @@ const data={
   "Zhang Yu’an",
   "Zhang Yu’an"
  ],
- "邱暝": [
-  "邱暝",
-  "邱暝",
+ "邱瞑": [
+  "邱瞑",
+  "邱瞑",
   "추밍",
   "Qiu Ming",
   "Qiu Ming"
@@ -361,23 +363,23 @@ const data={
  "城南第三小隊的隨隊軍醫": [
   "城南第三小队的随队军医",
   "南部第3小隊付き軍医",
-  "남부 제3분대 군의관",
-  "South · Squad 3 Medic",
-  "Sur · Médico del escuadrón 3"
+  "남부 제3소대 전담 군의관",
+  "South · Third Squad Medic",
+  "Sur · Médico del Tercer Escuadrón"
  ],
  "城南第三小隊隊長": [
   "城南第三小队队长",
   "南部第3小隊長",
-  "남부 제3분대장",
-  "South · Squad 3 Leader",
-  "Sur · Jefe del escuadrón 3"
+  "남부 제3소대장",
+  "South · Third Squad Leader",
+  "Sur · Jefe del Tercer Escuadrón"
  ],
  "城南第三小隊哨兵": [
   "城南第三小队哨兵",
   "南部第3小隊センチネル",
-  "남부 제3분대 센티넬",
-  "South · Squad 3 Sentinel",
-  "Sur · Centinela del escuadrón 3"
+  "남부 제3소대 센티넬",
+  "South · Third Squad Sentinel",
+  "Sur · Centinela del Tercer Escuadrón"
  ],
  "鴨答鴨答": [
   "鸭答鸭答",
